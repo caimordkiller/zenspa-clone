@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ZEN Spa - Luxury Spa & Wellness Center in Strathaven{% endblock %}</title>
+    <meta name="description" content="Experience ultimate relaxation at ZEN Spa. Luxury spa treatments, massages, facials, and wellness services in Strathaven. Book your appointment today.">
+    <meta name="keywords" content="spa Strathaven, massage therapy, wellness center, luxury spa, beauty treatments, facial treatments, body massage, relaxation therapy, Zen Spa Zimbabwe">
+    
+    <!-- SEO Meta Tags -->
+    <meta property="og:title" content="ZEN Spa - Luxury Spa & Wellness Center">
+    <meta property="og:description" content="Experience ultimate relaxation at ZEN Spa. Luxury spa treatments, massages, and wellness services in Strathaven.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1544164350-19f7c6f0c2c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F8E2E2',
+                        secondary: '#F9F1F0',
+                        accent: '#D8BFAA',
+                        dark: '#5D4037',
+                        light: '#FFF9F9',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "HealthAndBeautyBusiness",
+        "name": "ZEN Spa",
+        "description": "Luxury spa and wellness center offering premium treatments in Strathaven",
+        "url": "{{ request.build_absolute_uri }}",
+        "telephone": "{{ company_info.phone }}",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Office C3B Ground 3D Center Complex",
+            "addressLocality": "Strathaven"
+        },
+        "openingHours": [
+            "Mo-Su 09:00-17:00"
+        ],
+        "priceRange": "$$",
+        "image": "https://images.unsplash.com/photo-1544164350-19f7c6f0c2c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+    }
+    </script>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="font-sans bg-light text-dark min-h-screen flex flex-col">
+    {% include 'includes/navbar.html' %}
+    
+    <main class="flex-grow">
+        {% include 'includes/messages.html' %}
+        {% block content %}{% endblock %}
+    </main>
+    
+    {% include 'includes/footer.html' %}
+    
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.12.0/cdn.min.js"></script>
+    
+    <!-- WhatsApp Chat Widget -->
+    <div class="fixed bottom-6 right-6 z-40">
+        <a href="https://wa.me/263786907732?text=Hello%20ZEN%20Spa,%20I'd%20like%20to%20book%20an%20appointment" 
+           target="_blank" 
+           class="bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 transform hover:scale-110">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </a>
+    </div>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

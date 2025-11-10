@@ -1,0 +1,417 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard | ZEN Spa{% endblock %}
+
+{% block extra_css %}
+<style>
+    .stats-card {
+        transition: all 0.3s ease;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    
+    .stats-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .booking-status {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    
+    .status-pending {
+        background-color: #FFEBC8;
+        color: #D4AF37;
+    }
+    
+    .status-confirmed {
+        background-color: #D5F5E3;
+        color: #27AE60;
+    }
+    
+    .status-completed {
+        background-color: #D6EAF8;
+        color: #2980B9;
+    }
+    
+    .status-cancelled {
+        background-color: #FADBD8;
+        color: #E74C3C;
+    }
+    
+    .nav-pill {
+        border-radius: 8px;
+        padding: 10px 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .nav-pill:hover, .nav-pill.active {
+        background-color: #D4AF37;
+        color: white;
+    }
+    
+    .chart-container {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .chart-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #333;
+    }
+    
+    .analytics-tabs {
+        display: flex;
+        border-bottom: 1px solid #eee;
+        margin-bottom: 20px;
+    }
+    
+    .analytics-tab {
+        padding: 10px 20px;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        transition: all 0.3s;
+    }
+    
+    .analytics-tab.active {
+        border-bottom: 2px solid #D4AF37;
+        color: #D4AF37;
+        font-weight: 600;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Bookings Trend Chart
+        const bookingsCtx = document.getElementById('bookingsTrendChart').getContext('2d');
+        const bookingsChart = new Chart(bookingsCtx, {
+            type: 'line',
+            data: {
+                labels: {{ booking_trends.dates|safe }},
+                datasets: [{
+                    label: 'Daily Bookings',
+                    data: {{ booking_trends.counts }},
+                    borderColor: '#D4AF37',
+                    backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Bookings Trend (Last 30 Days)'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        });
+
+        // Revenue Trend Chart
+        const revenueCtx = document.getElementById('revenueTrendChart').getContext('2d');
+        const revenueChart = new Chart(revenueCtx, {
+            type: 'bar',
+            data: {
+                labels: {{ revenue_trends.dates|safe }},
+                datasets: [{
+                    label: 'Daily Revenue ($)',
+                    data: {{ revenue_trends.amounts }},
+                    backgroundColor: 'rgba(212, 175, 55, 0.7)',
+                    borderColor: '#D4AF37',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Revenue Trend (Last 30 Days)'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Service Distribution Chart
+        const serviceCtx = document.getElementById('serviceDistributionChart').getContext('2d');
+        const serviceChart = new Chart(serviceCtx, {
+            type: 'doughnut',
+            data: {
+                labels: {{ service_distribution.labels|safe }},
+                datasets: [{
+                    data: {{ service_distribution.data }},
+                    backgroundColor: [
+                        '#D4AF37', '#FFD700', '#E6C200', '#B7950B', 
+                        '#A68A00', '#8A6D00', '#6B5500', '#4C3D00'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Service Distribution'
+                    },
+                    legend: {
+                        position: 'right'
+                    }
+                }
+            }
+        });
+
+        // Tab functionality for analytics section
+        const tabs = document.querySelectorAll('.analytics-tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show/hide content
+                tabContents.forEach(content => {
+                    if (content.id === `${target}-tab`) {
+                        content.style.display = 'block';
+                    } else {
+                        content.style.display = 'none';
+                    }
+                });
+            });
+        });
+    });
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <div class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-serif font-bold text-dark">ZEN Spa Admin Dashboard</h1>
+                <div class="flex items-center space-x-4">
+                    <a href="{% url 'booking:admin_bookings' %}" class="bg-gold hover:bg-opacity-90 text-white font-semibold py-2 px-4 rounded-full transition duration-300">
+                        Manage Bookings
+                    </a>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 rounded-full bg-gold flex items-center justify-center text-white">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span class="text-dark font-medium">{{ user.username }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-6">
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="stats-card bg-white p-6 rounded-lg shadow-md">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Total Bookings</p>
+                        <h3 class="text-3xl font-bold text-dark mt-1">{{ total_bookings }}</h3>
+                    </div>
+                    <div class="bg-pink-light p-3 rounded-full">
+                        <i class="fas fa-calendar-check text-gold text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-card bg-white p-6 rounded-lg shadow-md">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Today's Bookings</p>
+                        <h3 class="text-3xl font-bold text-dark mt-1">{{ today_bookings }}</h3>
+                    </div>
+                    <div class="bg-pink-light p-3 rounded-full">
+                        <i class="fas fa-calendar-day text-gold text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-card bg-white p-6 rounded-lg shadow-md">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Pending Confirmations</p>
+                        <h3 class="text-3xl font-bold text-dark mt-1">{{ pending_bookings }}</h3>
+                    </div>
+                    <div class="bg-pink-light p-3 rounded-full">
+                        <i class="fas fa-clock text-gold text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-card bg-white p-6 rounded-lg shadow-md">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-sm">Total Revenue</p>
+                        <h3 class="text-3xl font-bold text-dark mt-1">${{ total_revenue }}</h3>
+                    </div>
+                    <div class="bg-pink-light p-3 rounded-full">
+                        <i class="fas fa-dollar-sign text-gold text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-xl font-semibold text-dark mb-6">Analytics & Trends</h2>
+            
+            <div class="analytics-tabs">
+                <div class="analytics-tab active" data-tab="bookings">Bookings Trend</div>
+                <div class="analytics-tab" data-tab="revenue">Revenue Trend</div>
+                <div class="analytics-tab" data-tab="services">Service Distribution</div>
+            </div>
+            
+            <div id="bookings-tab" class="tab-content">
+                <div class="chart-container">
+                    <canvas id="bookingsTrendChart"></canvas>
+                </div>
+            </div>
+            
+            <div id="revenue-tab" class="tab-content" style="display: none;">
+                <div class="chart-container">
+                    <canvas id="revenueTrendChart"></canvas>
+                </div>
+            </div>
+            
+            <div id="services-tab" class="tab-content" style="display: none;">
+                <div class="chart-container">
+                    <canvas id="serviceDistributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Upcoming Bookings -->
+            <div class="lg:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-semibold text-dark">Upcoming Bookings</h2>
+                    <a href="{% url 'booking:admin_bookings' %}" class="text-gold hover:text-dark font-medium">View All</a>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="text-left border-b">
+                                <th class="pb-3">Client</th>
+                                <th class="pb-3">Service</th>
+                                <th class="pb-3">Date & Time</th>
+                                <th class="pb-3">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in upcoming_bookings %}
+                            <tr class="border-b">
+                                <td class="py-4">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 rounded-full bg-pink-light flex items-center justify-center text-gold font-bold mr-3">
+                                            {{ booking.first_name|first }}{{ booking.last_name|first }}
+                                        </div>
+                                        <div>
+                                            <p class="font-medium">{{ booking.first_name }} {{ booking.last_name }}</p>
+                                            <p class="text-gray-500 text-sm">{{ booking.email }}</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4">{{ booking.service.name }}</td>
+                                <td class="py-4">{{ booking.date }} at {{ booking.time }}</td>
+                                <td class="py-4">
+                                    <span class="booking-status status-{{ booking.status }}">{{ booking.get_status_display }}</span>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="py-4 text-center text-gray-500">No upcoming bookings</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="space-y-6">
+                <!-- Popular Services -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-dark mb-4">Popular Services</h2>
+                    <div class="space-y-3">
+                        {% for service in popular_services %}
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">{{ service.name }}</span>
+                            <span class="bg-pink-light text-gold px-2 py-1 rounded-full text-sm">{{ service.booking_count }} bookings</span>
+                        </div>
+                        {% empty %}
+                        <p class="text-gray-500">No booking data available</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Booking Status Distribution -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-dark mb-4">Booking Status</h2>
+                    <div class="space-y-2">
+                        {% for status in status_distribution %}
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-700">{{ status.status|title }}</span>
+                            <span class="bg-pink-light text-gold px-2 py-1 rounded-full text-sm">{{ status.count }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-dark mb-4">Quick Actions</h2>
+                    <div class="space-y-3">
+                        <a href="{% url 'booking:admin_bookings' %}?status=pending" class="block w-full bg-gold hover:bg-opacity-90 text-white font-semibold py-2 px-4 rounded-lg transition duration-300 text-center">
+                            Review Pending Bookings
+                        </a>
+                        <a href="/admin/booking/service/" class="block w-full bg-white border border-gold text-gold hover:bg-pink-light font-semibold py-2 px-4 rounded-lg transition duration-300 text-center">
+                            Manage Services
+                        </a>
+                        <a href="/admin/" class="block w-full bg-white border border-gold text-gold hover:bg-pink-light font-semibold py-2 px-4 rounded-lg transition duration-300 text-center">
+                            Django Admin
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

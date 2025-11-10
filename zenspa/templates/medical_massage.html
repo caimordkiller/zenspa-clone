@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Medical Massage Services | Therapeutic Treatments{% endblock %}
+
+{% block content %}
+<section class="py-12 bg-secondary">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-serif font-bold text-dark mb-4">Medical Massage Services</h1>
+            <div class="w-24 h-1 bg-gold mx-auto mb-6"></div>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto">Therapeutic massage treatments designed to address specific health conditions, relieve pain, and promote healing.</p>
+        </div>
+        
+        <!-- Medical Massage Services List -->
+        <div class="max-w-4xl mx-auto">
+            <!-- Service 1 -->
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h2 class="text-2xl font-serif font-semibold text-dark mb-3">1. Deep Tissue Massage</h2>
+                <ul class="text-gray-600 list-disc pl-5">
+                    <li>Targets deeper layers of muscles and connective tissue.</li>
+                    <li>Used for chronic pain, postural problems, and tight knots.</li>
+                    <li>Helps conditions like fibromyalgia, sports injuries, or back pain.</li>
+                </ul>
+            </div>
+            
+            <!-- Service 2 -->
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h2 class="text-2xl font-serif font-semibold text-dark mb-3">2. Trigger Point Therapy</h2>
+                <ul class="text-gray-600 list-disc pl-5">
+                    <li>Focuses on "knots" (trigger points) that cause referred pain in other areas.</li>
+                    <li>Effective for tension headaches, sciatica, shoulder pain.</li>
+                </ul>
+            </div>
+            
+            <!-- Service 3 -->
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h2 class="text-2xl font-serif font-semibold text-dark mb-3">3. Myofascial Release</h2>
+                <ul class="text-gray-600 list-disc pl-5">
+                    <li>Gentle, sustained pressure on the fascia (connective tissue).</li>
+                    <li>Improves mobility, reduces chronic pain, helpful after injuries.</li>
+                </ul>
+            </div>
+            
+            <!-- Service 4 -->
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h2 class="text-2xl font-serif font-semibold text-dark mb-3">4. Neuromuscular Therapy</h2>
+                <ul class="text-gray-600 list-disc pl-5">
+                    <li>Combines trigger point, deep tissue, and massage techniques.</li>
+                    <li>Balances the nervous system and muscles to relieve pain and improve function.</li>
+                </ul>
+            </div>
+            
+            <!-- Service 5 -->
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h2 class="text-2xl font-serif font-semibold text-dark mb-3">5. Sports Massage</h2>
+                <ul class="text-gray-600 list-disc pl-5">
+                    <li>Designed for athletes or active clients.</li>
+                    <li>Improves flexibility, helps recovery, prevents injuries.</li>
+                    <li>Can be pre-event (energizing) or post-event (relaxing and restorative).</li>
+                </ul>
+            </div>
+            
+            <!-- Service 6 -->
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h2 class="text-2xl font-serif font-semibold text-dark mb-3">6. Lymphatic Drainage Massage</h2>
+                <ul class="text-gray-600 list-disc pl-5">
+                    <li>Very light, rhythmic movements to stimulate lymph flow.</li>
+                    <li>Reduces swelling (edema), boosts immunity, used post-surgery.</li>
+                    <li>Often prescribed after cosmetic procedures (liposuction, tummy tuck).</li>
+                </ul>
+            </div>
+            
+            <!-- Service 7 -->
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h2 class="text-2xl font-serif font-semibold text-dark mb-3">7. Prenatal (Pregnancy) Massage</h2>
+                <ul class="text-gray-600 list-disc pl-5">
+                    <li>Safe techniques for expectant mothers.</li>
+                    <li>Reduces back pain, swelling, stress, and improves circulation.</li>
+                </ul>
+            </div>
+            
+            <!-- Service 8 -->
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h2 class="text-2xl font-serif font-semibold text-dark mb-3">8. Post-Surgical Massage (Medical Spa Specific)</h2>
+                <ul class="text-gray-600 list-disc pl-5">
+                    <li>Includes lymphatic drainage, scar tissue massage, and gentle techniques.</li>
+                    <li>Promotes healing, reduces fluid retention, prevents adhesions.</li>
+                </ul>
+            </div>
+            
+            <!-- Service 9 -->
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h2 class="text-2xl font-serif font-semibold text-dark mb-3">9. Reflexology (Therapeutic Application)</h2>
+                <ul class="text-gray-600 list-disc pl-5">
+                    <li>Pressure points on feet/hands/ears to stimulate organ function.</li>
+                    <li>Can help with stress, migraines, digestive issues.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Booking CTA -->
+        <div class="text-center mt-12">
+            <a href="{% url 'booking:book' %}" class="inline-block bg-gold hover:bg-opacity-90 text-white font-semibold py-3 px-8 rounded-full text-lg transition duration-300">
+                Book Medical Massage
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

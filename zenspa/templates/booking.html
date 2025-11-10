@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Book Appointment | ZEN Spa - Strathaven{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<style>
+    .flatpickr-input {
+        background-color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="py-12 bg-secondary">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-serif font-bold mb-4">Book Your Appointment</h1>
+            <p class="text-xl text-gray-600">Reserve your time for relaxation and rejuvenation</p>
+            <div class="w-20 h-1 bg-accent mx-auto mt-4"></div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <form method="POST" id="booking-form">
+                {% csrf_token %}
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="first_name" class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                        <input type="text" id="first_name" name="first_name" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+                               value="{{ form_data.first_name }}">
+                    </div>
+                    <div>
+                        <label for="last_name" class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                        <input type="text" id="last_name" name="last_name" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+                               value="{{ form_data.last_name }}">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                        <input type="email" id="email" name="email" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+                               value="{{ form_data.email }}">
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone *</label>
+                        <input type="tel" id="phone" name="phone" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+                               value="{{ form_data.phone }}">
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label for="service" class="block text-sm font-medium text-gray-700 mb-2">Select Service *</label>
+                    <select id="service" name="service" required
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent">
+                        <option value="">Choose a service</option>
+                        {% for service in services %}
+                        <option value="{{ service.id }}" 
+                                {% if form_data.service == service.id|stringformat:"s" %}selected{% endif %}>
+                            {{ service.name }} - ${{ service.price }} ({{ service.duration }} mins)
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="date" class="block text-sm font-medium text-gray-700 mb-2">Date *</label>
+                        <input type="text" id="date" name="date" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent flatpickr"
+                               placeholder="Select date">
+                    </div>
+                    <div>
+                        <label for="time" class="block text-sm font-medium text-gray-700 mb-2">Time *</label>
+                        <select id="time" name="time" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+                                disabled>
+                            <option value="">Select date first</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label for="special_requests" class="block text-sm font-medium text-gray-700 mb-2">Special Requests</label>
+                    <textarea id="special_requests" name="special_requests" rows="4"
+                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent"
+                              placeholder="Any special requests or notes...">{{ form_data.special_requests }}</textarea>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-accent hover:bg-opacity-90 text-white font-semibold py-4 px-6 rounded-full text-lg transition duration-300">
+                    Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize date picker
+        const dateInput = flatpickr("#date", {
+            minDate: "today",
+            dateFormat: "Y-m-d",
+            disable: [
+                function(date) {
+                    // Disable Sundays
+                    return date.getDay() === 0;
+                }
+            ]
+        });
+
+        // When date changes, fetch available times
+        document.getElementById('date').addEventListener('change', function() {
+            const selectedDate = this.value;
+            const serviceId = document.getElementById('service').value;
+            
+            if (selectedDate && serviceId) {
+                fetchAvailableTimes(selectedDate, serviceId);
+            } else {
+                const timeSelect = document.getElementById('time');
+                timeSelect.innerHTML = '<option value="">Select date and service first</option>';
+                timeSelect.disabled = true;
+            }
+        });
+
+        // When service changes, if date is selected, fetch available times
+        document.getElementById('service').addEventListener('change', function() {
+            const selectedDate = document.getElementById('date').value;
+            const serviceId = this.value;
+            
+            if (selectedDate && serviceId) {
+                fetchAvailableTimes(selectedDate, serviceId);
+            } else {
+                const timeSelect = document.getElementById('time');
+                timeSelect.innerHTML = '<option value="">Select date and service first</option>';
+                timeSelect.disabled = true;
+            }
+        });
+
+        function fetchAvailableTimes(date, serviceId) {
+            const timeSelect = document.getElementById('time');
+            timeSelect.innerHTML = '<option value="">Loading available times...</option>';
+            timeSelect.disabled = true;
+
+            fetch('{% url "booking:availability" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({
+                    date: date,
+                    service_id: serviceId
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                timeSelect.innerHTML = '';
+                
+                if (data.available_slots && data.available_slots.length > 0) {
+                    timeSelect.disabled = false;
+                    data.available_slots.forEach(slot => {
+                        const option = document.createElement('option');
+                        option.value = slot;
+                        option.textContent = slot;
+                        timeSelect.appendChild(option);
+                    });
+                } else {
+                    timeSelect.disabled = true;
+                    const option = document.createElement('option');
+                    option.value = '';
+                    option.textContent = 'No available slots for this date';
+                    timeSelect.appendChild(option);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                timeSelect.innerHTML = '<option value="">Error loading times</option>';
+                timeSelect.disabled = true;
+            });
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Nails by Zen | Luxury Nail Art & Spa{% endblock %}
+
+{% block content %}
+<section class="py-12 bg-secondary">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-serif font-bold text-dark mb-4">Nails by Zen</h1>
+            <div class="w-24 h-1 bg-gold mx-auto mb-6"></div>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto">Experience Zimbabwe's premier nail salon with luxury nail treatments, gel extensions, and stunning 3D designs.</p>
+        </div>
+        
+        <!-- Nail Perfection Services -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-serif font-bold text-dark mb-6 text-center">Nail Perfection Services</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Russian Manicure [E-File Manicure]</h3>
+                    <p class="text-gray-600">Cuticle care done with an electric drill (e-file) Creates a super clean nail bed and longer-lasting polish application.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Japanese Manicure</h3>
+                    <p class="text-gray-600">Natural nail treatment that focuses on strengthening, nourishing, and polishing your nails without using harsh chemicals. It also strengthens weak, brittle nails.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Gel Manicure (Gel Polish)</h3>
+                    <p class="text-gray-600">Long-lasting polish cured under UV/LED lamp. Stays shiny and chip-free for up to 2-3 weeks.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">BIAB (Builder in a Bottle) / Rubber Base Manicure</h3>
+                    <p class="text-gray-600">Strengthens natural nails with a flexible gel base.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Hard Gel Extensions / Sculpted Nails</h3>
+                    <p class="text-gray-600">Using gel and forms (not tips) to sculpt extensions. Popular in Russian nail art for a very natural look.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Nail Art & Design</h3>
+                    <p class="text-gray-600">Minimalist line art, marble, ombré, chrome, foils, 3D designs, rhinestones.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pedi-Perfection Services -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-serif font-bold text-dark mb-6 text-center">Pedi-Perfection Services</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Russian Pedicure (E-File Pedicure)</h3>
+                    <p class="text-gray-600">Just like the manicure version, focuses on deep cuticle & callus care using an e-file. Leaves feet extra smooth and polished.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Japanese Pedicure</h3>
+                    <p class="text-gray-600">Similar in concept to a Japanese manicure, but it focuses on the health, strength, and natural beauty of the toenails and feet. Unlike traditional pedicures that often involve polish, a Japanese pedicure emphasizes nourishment, shine, and care of the natural nail.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Russian Gel Pedicure</h3>
+                    <p class="text-gray-600">Focuses on deep cuticle & callus care using an e-file with gel application to the toes nails.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Paraffin Wax Pedicure</h3>
+                    <p class="text-gray-600">This treatment softens feet and helps with blood circulation also helps with tension release.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Booking CTA -->
+        <div class="text-center mt-12">
+            <a href="{% url 'booking:book' %}" class="inline-block bg-gold hover:bg-opacity-90 text-white font-semibold py-3 px-8 rounded-full text-lg transition duration-300">
+                Book Nail Service
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

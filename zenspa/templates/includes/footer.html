@@ -1,0 +1,93 @@
+<footer class="bg-dark text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-4 gap-8">
+            <!-- Company Info -->
+            <div>
+                <h3 class="text-xl font-serif font-bold mb-6">ZEN Spa</h3>
+                <p class="mb-4 text-gray-300">Experience ultimate relaxation and rejuvenation at our luxury spa in Strathaven.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-300 hover:text-accent transition duration-300">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-accent transition duration-300">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-accent transition duration-300">
+                      
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-accent transition duration-300">
+                        <i class="i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-xl font-serif font-bold mb-6">Quick Links</h3>
+                <ul class="space-y-3">
+                    <li><a href="{% url 'home' %}" class="text-gray-300 hover:text-accent transition duration-300">Home</a></li>
+                    <li><a href="{% url 'about' %}" class="text-gray-300 hover:text-accent transition duration-300">About Us</a></li>
+                    <li><a href="{% url 'services:list' %}" class="text-gray-300 hover:text-accent transition duration-300">Services</a></li>
+                    <li><a href="{% url 'booking:book' %}" class="text-gray-300 hover:text-accent transition duration-300">Book Appointment</a></li>
+                    <li><a href="{% url 'contact' %}" class="text-gray-300 hover:text-accent transition duration-300">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div>
+                <h3 class="text-xl font-serif font-bold mb-6">Our Services</h3>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-gray-300 hover:text-accent transition duration-300">Aromatherapy Massage</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-accent transition duration-300">Hot Stone Therapy</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-accent transition duration-300">Luxury Facials</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-accent transition duration-300">Body Treatments</a></li>
+                    <li><a href="#" class="text-gray-300 hover:text-accent transition duration-300">Manicure & Pedicure</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <h3 class="text-xl font-serif font-bold mb-6">Contact Info</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <i class="fas fa-map-marker-alt text-accent mt-1 mr-3"></i>
+                        <p class="text-gray-300">{{ company_info.address }}</p>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-phone text-accent mr-3"></i>
+                        <a href="tel:{{ company_info.phone }}" class="text-gray-300 hover:text-accent transition duration-300">{{ company_info.phone }}</a>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-envelope text-accent mr-3"></i>
+                        <a href="mailto:{{ company_info.email }}" class="text-gray-300 hover:text-accent transition duration-300">{{ company_info.email }}</a>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-clock text-accent mr-3"></i>
+                        <p class="text-gray-300">{{ company_info.business_hours }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <div class="mt-12 pt-8 border-t border-gray-700">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h4 class="text-lg font-semibold mb-2">Subscribe to Our Newsletter</h4>
+                    <p class="text-gray-300">Get updates on special offers and spa events</p>
+                </div>
+                <form class="flex w-full md:w-auto">
+                    <input type="email" placeholder="Your email address" class="px-4 py-2 rounded-l-full focus:outline-none text-dark w-full md:w-64">
+                    <button type="submit" class="bg-accent hover:bg-opacity-90 text-white font-semibold px-6 py-2 rounded-r-full transition duration-300">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="mt-8 pt-6 border-t border-gray-700 text-center text-gray-400">
+            <p>&copy; {% now "Y" %} ZEN Spa. All rights reserved.</p>
+        </div>
+    </div>
+</footer>

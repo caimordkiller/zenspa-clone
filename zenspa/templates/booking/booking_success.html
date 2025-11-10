@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Booking Success | ZEN Spa{% endblock %}
+
+{% block content %}
+<section class="py-16 bg-secondary min-h-screen flex items-center">
+    <div class="container mx-auto px-4 max-w-2xl">
+        <div class="bg-white rounded-lg shadow-md p-8 text-center">
+            <!-- Success Icon -->
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-check-circle text-green-500 text-4xl"></i>
+            </div>
+            
+            <h1 class="text-3xl font-serif font-bold text-dark mb-4">Booking Request Received!</h1>
+            <div class="w-16 h-1 bg-gold mx-auto mb-6"></div>
+            
+            <p class="text-lg text-gray-600 mb-8">
+                Thank you for choosing ZEN Spa! Your booking request has been received and is pending confirmation.
+                We will contact you shortly to confirm your appointment details.
+            </p>
+            
+            <!-- Booking Details -->
+            <div class="bg-pink-light rounded-lg p-6 mb-8 text-left">
+                <h2 class="text-xl font-semibold text-dark mb-4">Booking Details</h2>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-gray-600"><strong>Name:</strong> {{ booking.first_name }} {{ booking.last_name }}</p>
+                        <p class="text-gray-600"><strong>Email:</strong> {{ booking.email }}</p>
+                        <p class="text-gray-600"><strong>Phone:</strong> {{ booking.phone_number }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600"><strong>Service:</strong> {{ booking.service.name }}</p>
+                        <p class="text-gray-600"><strong>Date:</strong> {{ booking.date }}</p>
+                        <p class="text-gray-600"><strong>Time:</strong> {{ booking.time }}</p>
+                        <p class="text-gray-600"><strong>Duration:</strong> {{ booking.service.duration }} minutes</p>
+                        <p class="text-gray-600"><strong>Price:</strong> ${{ booking.service.price }}</p>
+                    </div>
+                </div>
+                
+                {% if booking.special_requests %}
+                <div class="mt-4">
+                    <p class="text-gray-600"><strong>Special Requests:</strong></p>
+                    <p class="text-gray-600">{{ booking.special_requests }}</p>
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Status Information -->
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-8">
+                <div class="flex items-center">
+                    <i class="fas fa-info-circle text-yellow-500 text-xl mr-3"></i>
+                    <p class="text-yellow-700">
+                        <strong>Status: Pending Confirmation</strong><br>
+                        Your booking will be confirmed within 24 hours. You will receive an email confirmation once approved.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'home' %}" class="bg-gold hover:bg-opacity-90 text-white font-semibold py-3 px-8 rounded-full transition duration-300">
+                    Back to Home
+                </a>
+                <a href="{% url 'services:list' %}" class="border border-gold text-gold hover:bg-pink-light font-semibold py-3 px-8 rounded-full transition duration-300">
+                    Book Another Service
+                </a>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="mt-8 pt-6 border-t border-gray-200">
+                <p class="text-gray-600 mb-2">Need immediate assistance?</p>
+                <p class="text-gray-600">
+                    <i class="fas fa-phone-alt text-gold mr-2"></i> +263 786 907 732
+                    <span class="mx-3">•</span>
+                    <i class="fas fa-envelope text-gold mr-2"></i> info@zenspa.co.zw
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

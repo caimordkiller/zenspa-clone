@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Zen Spa Services | Luxury Spa Treatments{% endblock %}
+
+{% block content %}
+<section class="py-12 bg-secondary">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-serif font-bold text-dark mb-4">Zen Spa Services</h1>
+            <div class="w-24 h-1 bg-gold mx-auto mb-6"></div>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto">Experience our premium spa treatments designed to rejuvenate your body and mind in a luxurious and calm environment.</p>
+        </div>
+        
+        <!-- Facial Services -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-serif font-bold text-dark mb-6 text-center">Facial Services</h2>
+            
+            <div class="mb-8">
+                <h3 class="text-2xl font-serif font-semibold text-dark mb-4">Classic Facials</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-dark mb-2">Deep Cleaning</h4>
+                        <p class="text-gray-600">A refreshing treatment that purifies the skin unclogs pores, detox and restores a healthy glow.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-dark mb-2">Express Facial</h4>
+                        <p class="text-gray-600">A quick pick me up for glowing skin when you are short of time.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-8">
+                <h3 class="text-2xl font-serif font-semibold text-dark mb-4">Specialized Facials</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-dark mb-2">Microdermabrasion</h4>
+                        <p class="text-gray-600">Non-invasive skin treatment that gently exfoliates the skin's top layer with the use of a diamond tipped wand.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-dark mb-2">Chemical Peel</h4>
+                        <p class="text-gray-600">Professional skin treatment that uses chemical solutions often made from safe acids like glycolic, lactic, salicylic to gently exfoliate the skin by removing dead or damaged outer layer of the skin.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-dark mb-2">Microneedling</h4>
+                        <p class="text-gray-600">Minimally invasive skin treatment that helps with anti-aging, hyperpigmentation and acne scars.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-dark mb-2">Dermaplane</h4>
+                        <p class="text-gray-600">An exfoliating treatment that involves the use of a sterile surgical blade to carefully remove dead skin cell and unwanted facial hair.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-dark mb-2">Hydrafacial</h4>
+                        <p class="text-gray-600">This is a medical grade facial that combines cleansing, exfoliation, extraction and hydration and antioxidant infusion.</p>
+                    </div>
+                </div>
+                <p class="text-sm text-gold mt-4 text-center">*All our specialized facial comes with skin consultation and analysis and a complimentary PHOTON LIGHT THERAPY [PLT]*</p>
+            </div>
+        </div>
+        
+        <!-- Body Renewal Services -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-serif font-bold text-dark mb-6 text-center">Body Renewal Services</h2>
+            
+            <div class="mb-8">
+                <h3 class="text-2xl font-serif font-semibold text-dark mb-4">Body Scrub</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-dark mb-2">Moroccan Hammam Therapy</h4>
+                        <p class="text-gray-600">This is a traditional cleansing and rejuvenating ritual with origins in Morocco, which involves a steaming session, soap massage, exfoliation.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-dark mb-2">Turkish Glow Therapy</h4>
+                        <p class="text-gray-600">Inspired by Turkish traditional hammam that's focuses on deep exfoliation to leave silky and soft.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-dark mb-2">Back Scrub</h4>
+                        <p class="text-gray-600">This is the treatment designed to cleanse, exfoliate and refresh the skin on your back, an area that's often hard to reach on your own.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Body Wraps -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-serif font-semibold text-dark mb-4">Body Wraps</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-dark mb-2">Detoxifying Wrap</h4>
+                        <ul class="text-gray-600 list-disc pl-5">
+                            <li>Ingredients: Seaweed, algae, clay, or mud</li>
+                            <li>Benefits: Draws out toxins, improves circulation, mineral-rich</li>
+                            <li>Best for: Detox & purifying the skin</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-dark mb-2">Hydrating Wrap</h4>
+                        <ul class="text-gray-600 list-disc pl-5">
+                            <li>Ingredients: Creams, aloe vera, honey, shea butter, essential oils</li>
+                            <li>Benefits: Deep moisturization, soothes dry/dehydrated skin</li>
+                            <li>Best for: Dry or sensitive skin</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-dark mb-2">Anti-Cellulite Wrap</h4>
+                        <ul class="text-gray-600 list-disc pl-5">
+                            <li>Ingredients: Coffee, seaweed, essential oils (grapefruit, juniper)</li>
+                            <li>Benefits: Stimulates circulation, reduces water retention, smooths appearance of cellulite</li>
+                            <li>Best for: Targeting thighs, buttocks, hips</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="text-xl font-semibold text-dark mb-2">Aromatic/Relaxation Wrap</h4>
+                        <ul class="text-gray-600 list-disc pl-5">
+                            <li>Ingredients: Aromatherapy oils (lavender, chamomile, rose)</li>
+                            <li>Benefits: Stress relief, hydration, mood balancing</li>
+                            <li>Best for: Relaxation and pampering</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Silk And Smooth Service -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-serif font-bold text-dark mb-6 text-center">Silk And Smooth Service [Waxing]</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-4">Face Waxing</h3>
+                    <ul class="text-gray-600 list-disc pl-5">
+                        <li>Eyebrows</li>
+                        <li>Upper lip</li>
+                        <li>Chin</li>
+                        <li>Cheeks / Sideburns</li>
+                        <li>Full face</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-4">Upper Body</h3>
+                    <ul class="text-gray-600 list-disc pl-5">
+                        <li>Underarms</li>
+                        <li>Arms (half or full)</li>
+                        <li>Hands & fingers</li>
+                        <li>Stomach (strip or full)</li>
+                        <li>Back (partial or full)</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-4">Lower Body</h3>
+                    <ul class="text-gray-600 list-disc pl-5">
+                        <li>Bikini line</li>
+                        <li>Brazilian</li>
+                        <li>Hollywood</li>
+                        <li>Legs (half or full)</li>
+                        <li>Feet & toes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Massage Therapy -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-serif font-bold text-dark mb-6 text-center">Massage Therapy</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Swedish Massage</h3>
+                    <p class="text-gray-600">A gentle, relaxing massage that uses long strokes, kneading, and circular movements to help you unwind and relieve muscle tension.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Deep Tissue Massage</h3>
+                    <p class="text-gray-600">Targets deeper layers of muscle and connective tissue to release chronic tension and knots. Ideal for those with persistent pain or tightness.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Aromatherapy Massage</h3>
+                    <p class="text-gray-600">Combines gentle massage techniques with the use of essential oils to enhance relaxation, reduce stress, and promote emotional balance.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Hot Stone Massage</h3>
+                    <p class="text-gray-600">Uses smooth, heated stones placed on key points of the body to deeply relax muscles, allowing for deeper pressure and enhanced relaxation.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Prenatal Massage</h3>
+                    <p class="text-gray-600">Specially designed for expectant mothers to relieve pregnancy-related discomfort, reduce swelling, and promote relaxation.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark mb-2">Sports Massage</h3>
+                    <p class="text-gray-600">Focuses on areas of the body that are overused and stressed from repetitive movements. Helps prevent and treat injuries, improve flexibility.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Booking CTA -->
+        <div class="text-center mt-12">
+            <a href="{% url 'booking:book' %}" class="inline-block bg-gold hover:bg-opacity-90 text-white font-semibold py-3 px-8 rounded-full text-lg transition duration-300">
+                Book Spa Service
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

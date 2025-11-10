@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Spa Services | ZEN Spa - Luxury Treatments in Strathaven{% endblock %}
+{% block extra_css %}
+<style>
+    .category-btn.active {
+        background-color: #D8BFAA;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="py-12 bg-secondary">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-serif font-bold mb-4">Our Spa Services</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Indulge in our luxurious treatments designed to rejuvenate your body, mind, and spirit</p>
+            <div class="w-20 h-1 bg-accent mx-auto mt-4"></div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+            <a href="{% url 'services:list' %}" 
+               class="px-6 py-2 rounded-full border border-accent text-accent hover:bg-accent hover:text-white transition duration-300 {% if not selected_category %}active{% endif %}">
+                All Services
+            </a>
+            {% for category in categories %}
+            <a href="{% url 'services:list_by_category' category.id %}" 
+               class="px-6 py-2 rounded-full border border-accent text-accent hover:bg-accent hover:text-white transition duration-300 {% if selected_category == category.id %}active{% endif %}">
+                {{ category.name }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Services Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for service in services %}
+            <div class="bg-white rounded-lg overflow-hidden shadow-md transition-transform duration-300 hover:shadow-xl hover:scale-105">
+                <div class="h-56 bg-cover bg-center" 
+                     style="background-image: url('{% if service.image %}{{ service.image.url }}{% else %}https://images.unsplash.com/photo-1544164350-19f7c6f0c2c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80{% endif %}');">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="text-xl font-serif font-semibold">{{ service.name }}</h3>
+                        <span class="text-accent font-bold">${{ service.price }}</span>
+                    </div>
+                    <p class="text-gray-600 mb-4 line-clamp-3">{{ service.description }}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-sm text-gray-500">{{ service.duration }} minutes</span>
+                        <a href="{% url 'booking:book' %}?service={{ service.id }}" 
+                           class="bg-accent hover:bg-opacity-90 text-white font-semibold py-2 px-4 rounded-full text-sm transition duration-300">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-3 text-center py-12">
+                <p class="text-gray-600 text-xl">No services available in this category.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

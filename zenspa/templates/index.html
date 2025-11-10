@@ -1,0 +1,227 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+<!-- Hero Section with 3D Slider -->
+<section class="relative h-screen flex items-center overflow-hidden">
+    <!-- 3D Image Slider -->
+    <div class="absolute inset-0 z-0">
+        <div class="swiper-container h-full">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 - Spa Treatment -->
+                <div class="swiper-slide">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"><br></div>
+                    <img src="{% static 'images/massage3.webp' %}" alt="Welcome to zenspa image" class="w-full h-full ">
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Overlay -->
+    <div class="container mx-auto px-4 relative z-10">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="text-white animate-fade-in">
+                <h1 class="text-5xl md:text-7xl font-serif font-bold mb-6 leading-tight">
+                    Where <span class="text-white">Serenity</span> Meets <span class="text-white">Sophistication</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">
+                    Experience Zimbabwe's premier luxury spa sanctuary, where every treatment is a journey into pure bliss and transformation.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="{% url 'booking:book' %}" class="bg-gold hover:bg-opacity-90 text-white font-semibold py-4 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105 shadow-2xl">
+                        Begin Your Journey
+                    </a>
+                    <a href="{% url 'services:list' %}" class="border-2 border-white text-white hover:bg-white hover:text-dark font-semibold py-4 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105">
+                        Explore Services
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Stats Card -->
+           
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+   
+</section>
+
+<!-- Intro Section -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">Find Your Inner Peace</h2>
+            <div class="w-24 h-1 bg-gold mx-auto mb-6"><br></div>
+            <p class="text-xl text-gray-700 max-w-3xl mx-auto">Discover the art of relaxation in our luxurious sanctuary designed for your complete rejuvenation</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center p-8 rounded-2xl bg-pink-light transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
+                <div class="text-5xl text-gold mb-6">
+                    
+                <br></div>
+                <h3 class="text-2xl font-serif font-semibold mb-4">Luxury Treatments</h3>
+                <p class="text-gray-600">Indulge in our premium spa treatments designed to rejuvenate your body and mind with the finest techniques.</p>
+            </div>
+            
+            <div class="text-center p-8 rounded-2xl bg-lilac/30 transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
+                <div class="text-5xl text-gold mb-6">
+                    
+                <br></div>
+                <h3 class="text-2xl font-serif font-semibold mb-4">Expert Therapists</h3>
+                <p class="text-gray-600">Our skilled therapists are dedicated to providing you with an exceptional, personalized experience.</p>
+            </div>
+            
+            <div class="text-center p-8 rounded-2xl bg-pink-light transition-transform duration-300 hover:scale-105 hover:shadow-2xl">
+                <div class="text-5xl text-gold mb-6">
+                    
+                <br></div>
+                <h3 class="text-2xl font-serif font-semibold mb-4">Natural Products</h3>
+                <p class="text-gray-600">We use only the finest natural products to ensure the best care for your skin and overall well-being.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Services -->
+<section class="py-20 bg-gradient-to-br from-pink-light to-lilac/30">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">Signature Experiences</h2>
+            <p class="text-xl text-gray-700 max-w-3xl mx-auto">Discover our most sought-after treatments designed to pamper and rejuvenate</p>
+            <div class="w-24 h-1 bg-gold mx-auto mt-6"><br></div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Service 1 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-2xl transition-transform duration-300 hover:scale-105 group">
+                <div class="h-60 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" style="background-image: url('{% static 'images/massage3.webp' %}');"><br></div>
+                <div class="p-6">
+                    <h3 class="text-xl font-serif font-semibold mb-2">Russian Manicure Gel</h3>
+                    <p class="text-gray-600 mb-4">A soothing massage with essential oils to relax your mind and body.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gold font-bold text-lg"></span>
+                        <a href="{% url 'booking:book' %}" class="text-dark hover:text-gold font-semibold flex items-center">
+                            Book Now 
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Service 2 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-2xl transition-transform duration-300 hover:scale-105 group">
+                <div class="h-60 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" style="background-image: url('{% static 'images/massage3.webp' %}');"><br></div>
+                <div class="p-6">
+                    <h3 class="text-xl font-serif font-semibold mb-2">Glow Facial</h3>
+                    <p class="text-gray-600 mb-4">Heated stones are used to massage and relax tight muscles.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gold font-bold text-lg"></span>
+                        <a href="{% url 'booking:book' %}" class="text-dark hover:text-gold font-semibold flex items-center">
+                            Book Now 
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Service 3 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-2xl transition-transform duration-300 hover:scale-105 group">
+                <div class="h-60 bg-cover bg-center group-hover:scale-110 transition-transform duration-500" style="background-image: url('{% static 'images/massage3.webp' %}');"><br></div>
+                <div class="p-6">
+                    <h3 class="text-xl font-serif font-semibold mb-2">Japanese  Pedicure</h3>
+                    <p class="text-gray-600 mb-4">A premium facial treatment to rejuvenate and nourish your skin.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-gold font-bold text-lg"></span>
+                        <a href="{% url 'booking:book' %}" class="text-dark hover:text-gold font-semibold flex items-center">
+                            Book Now 
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+       
+    </div>
+</section>
+
+
+
+<!-- Testimonials -->
+<section class="py-20 bg-gradient-to-br from-lilac/20 to-pink-light/30">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">Client Love Stories</h2>
+            <div class="w-24 h-1 bg-gold mx-auto mb-6"><br></div>
+            <p class="text-xl text-gray-700 max-w-3xl mx-auto">Hear what our cherished clients have to say about their ZEN Spa experience</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                <div class="text-gold text-3xl mb-6">
+                    
+                <br></div>
+                <p class="text-gray-600 mb-6 text-lg">"The best spa experience I've ever had. The therapists are incredibly skilled and the atmosphere is pure magic."</p>
+                <div class="flex items-center">
+                    <div class="w-14 h-14 rounded-full bg-pink-light flex items-center justify-center text-gold font-bold text-lg mr-4">
+                        
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-lg">Fadzi M.</h4>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                <div class="text-gold text-3xl mb-6">
+                    
+                <br></div>
+                <p class="text-gray-600 mb-6 text-lg">"I visit ZEN Spa every month. Their hot stone massage is the perfect way to relieve stress and tension."</p>
+                <div class="flex items-center">
+                    <div class="w-14 h-14 rounded-full bg-pink-light flex items-center justify-center text-gold font-bold text-lg mr-4">
+                        
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-lg">Tino T.</h4>
+                        
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                <div class="text-gold text-3xl mb-6">
+                    
+                <br></div>
+                <p class="text-gray-600 mb-6 text-lg">"The luxury facial transformed my skin. I can't recommend ZEN Spa enough for their professional treatments."</p>
+                <div class="flex items-center">
+                    <div class="w-14 h-14 rounded-full bg-pink-light flex items-center justify-center text-gold font-bold text-lg mr-4">
+                        
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-lg">Nyari K.</h4>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-gold to-pink-dark">
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-4xl md:text-5xl font-serif font-bold text-white mb-6">Ready to Transform Your Wellness Journey?</h2>
+        <p class="text-xl text-white/90 mb-8 max-w-3xl mx-auto">Book your appointment today and embark on a journey to ultimate relaxation and rejuvenation</p>
+        <a href="{% url 'booking:book' %}" class="inline-block bg-white hover:bg-pink-light text-dark font-semibold py-4 px-16 rounded-full text-lg transition duration-300 transform hover:scale-105 shadow-2xl">
+            Book Your Session Now
+        </a>
+    </div>
+</section><p>
+
+{% block extra_js %}
+</p><!-- Add Swiper JS for the slider -->
+
+<p>
+{% endblock %}
+{% endblock %}</p></body><grammarly-desktop-integration data-grammarly-shadow-root="true"></grammarly-desktop-integration></html>
